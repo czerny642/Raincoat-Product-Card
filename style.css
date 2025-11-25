@@ -1,0 +1,264 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Josefin Sans", sans-serif;
+}
+
+html {
+  font-size: 62.5%; /* 1rem = 10px */
+}
+
+.container {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(
+      rgba(255, 255, 255, 0.1),
+      rgba(255, 255, 255, 0.2)
+    ),
+    url(images/bg.jpg) center/cover no-repeat;
+}
+
+.card {
+  width: 100rem;
+  height: 65rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 1rem 6rem rgba(0, 0, 0, 0.5);
+  display: flex;
+}
+
+/* === LEFT CARD === */
+.card-left {
+  width: 65%;
+  height: 100%;
+  background: rgba(123, 120, 106, 0.7);
+  position: relative;
+  border-radius: 1rem 0 0 1rem;
+  backdrop-filter: blur(0.5rem);
+}
+
+.card-left h3 {
+  position: absolute;
+  top: 15%;
+  left: 10%;
+  font-family: "Tilt Warp", cursive;
+  font-size: 3rem;
+  color: #312e27;
+  letter-spacing: 0.2rem;
+}
+
+.card-left h1 {
+  position: absolute;
+  top: 22%;
+  left: 10%;
+  width: 30rem;
+  font-family: "Tilt Warp", cursive;
+  font-size: 4.5rem;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #e9bd7c;
+  letter-spacing: 0.2rem;
+}
+
+.card-left-img {
+  width: 35rem;
+  position: absolute;
+  top: 12%;
+  right: -8%;
+  transition: top 0.4s;
+}
+
+.card-left-img img {
+  width: 100%;
+}
+
+.card-left-img::after {
+  content: "";
+  position: absolute;
+  bottom: -7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30rem;
+  height: 10rem;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 10rem;
+  filter: blur(3.5rem);
+  transition: all 0.4s;
+}
+
+.card-left-img:hover::after {
+  bottom: -10rem;
+  filter: blur(5rem);
+}
+
+.card-left-img:hover {
+  top: 8%;
+}
+
+/* === RIGHT CARD === */
+.card-right {
+  width: 35%;
+  height: 100%;
+  background: rgba(93, 86, 66, 0.7);
+  border-radius: 0 1rem 1rem 0;
+  backdrop-filter: blur(0.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.product-info {
+  width: 24rem;
+  text-align: center;
+}
+
+.product-info p {
+  font-size: 1.2rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.5rem;
+}
+
+/* Warna */
+.colors {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0 4rem 0;
+}
+
+.colors span {
+  width: 6rem;
+  height: 0.5rem;
+  background: #ecddc7, #9a8b6a, #5d5542, #383123;
+}
+
+.colors span:nth-child(1) {
+  background-color: #ecddc7;
+}
+.colors span:nth-child(2) {
+  background-color: #9a8b6a;
+}
+.colors span:nth-child(3) {
+  background-color: #5d5542;
+}
+.colors span:nth-child(4) {
+  background-color: #383123;
+}
+
+/* Ukuran */
+.sizes {
+  display: flex;
+  justify-content: space-between;
+  margin: 2rem 0 4rem 0;
+}
+
+.sizes span {
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.6rem;
+  color: #e9bd7c;
+  border: 0.1rem solid #e9bd7c;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.sizes span:nth-child(1) {
+  background: rgba(233, 189, 124, 0.3);
+}
+
+/* Detail & Garis Input */
+.counter {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 0.1rem solid #e9bd7c;
+  margin: 2rem 0 4rem 0;
+  position: relative;
+}
+
+.counter::before,
+.counter::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 0.1rem;
+  background: #e9bd7c;
+}
+
+.sleeve-counter {
+  transform: translateX(16rem);
+}
+.sleeve-counter::before {
+  right: 2rem;
+  width: 16rem;
+}
+.sleeve-counter::after {
+  right: -6rem;
+  width: 6rem;
+}
+
+.chest-counter {
+  transform: translateX(5rem);
+}
+.chest-counter::before {
+  right: 2rem;
+  width: 5rem;
+}
+.chest-counter::after {
+  right: -17rem;
+  width: 17rem;
+}
+
+/* Tombol */
+.card-btn {
+  width: 12rem;
+  height: 5rem;
+  background: #e9bd7c;
+  border: none;
+  border-radius: 5rem;
+  font-size: 1.6rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #333;
+  cursor: pointer;
+  box-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.4);
+  margin-bottom: 1.5rem;
+  transition: transform 0.2s;
+}
+
+.card-btn:active {
+  transform: translateY(0.1rem);
+}
+
+/* 💥 HARGA - Ukuran Lebih Besar & Styling Lebih Menarik */
+.price {
+  font-size: * * 4rem * *; /* Sangat besar dan mencolok */
+  font-weight: 800;
+  color: #f8c471;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  text-shadow: 0 0.3rem 0.8rem rgba(0, 0, 0, 0.4);
+  letter-spacing: 0.1rem;
+  text-transform: uppercase;
+  animation: pulse 1.5s ease-in-out infinite alternate;
+}
+
+/* Efek berkedip halus agar fokus pada harga */
+@keyframes pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.05);
+    opacity: 1;
+  }
+}
